@@ -1,7 +1,6 @@
-// index.js
-
 // --- Import des dépendances nécessaires ---
-
+// path est un module intégré à Node.js qui aide à manipuler les chemins de fichiers de manière fiable.
+const path = require("path");
 // Charge les variables d'environnement depuis le fichier .env dans process.env
 require("dotenv").config();
 const express = require("express"); // Framework pour construire le serveur web
@@ -21,6 +20,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 // Active CORS pour toutes les routes, autorisant notre frontend à communiquer avec ce backend.
 app.use(cors());
+// Middleware pour servir les fichiers statiques
+// __dirname : C'est une variable en Node.js qui contient le chemin absolu du dossier où se trouve le fichier actuel (index.js)
+// express.static(...) : C'est le middleware qui fait le travail. Il prend en argument le chemin du dossier à rendre public
+// cette ligne construit un chemin propre et absolu vers le dossier des images,
+app.use("/images", express.static(path.join(__dirname, "public/images")));
 
 const productRoutes = require("./routes/productRoutes");
 

@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+:root {
+  --bg-color: #f8f7f3;
+  --text-color: #222;
+  --accent-color: #ffb400;
+  --muted: #8a8a8a;
+  --card-bg: #fff;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Inter", "Helvetica Neue", sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* --- HEADER --- */
+.page-header {
+  text-align: left;
+  padding: 2.5rem 5vw 1rem;
+}
+
+.page-title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.05em;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.divider {
+  width: 80px;
+  height: 3px;
+  background: var(--accent-color);
+  margin-top: 0.6rem;
+  border-radius: 2px;
+  animation: slideIn 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 80px;
+    opacity: 1;
+  }
+}
+
+/* --- PRODUCTS GRID --- */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.8rem;
+  padding: 1.5rem 5vw 3rem;
+  align-items: stretch;
+}
+
+/* --- PRODUCT CARD --- */
+.product-card {
+  background: var(--card-bg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e6e6e6;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 450px;
+}
+
+/* --- IMAGE AREA --- */
+.product-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.04);
+}
+
+.product-index {
+  position: absolute;
+  bottom: 0.4rem;
+  right: 0.6rem;
+  font-size: 0.9rem;
+  font-family: "Space Mono", monospace;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+}
+
+/* --- CONTENT --- */
+.product-content {
+  padding: 1.1rem 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* --- TITLE --- */
+.product-name {
+  font-family: "Space Grotesk", "Playfair Display", serif;
+  color: #222;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  margin: 0;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- META SECTION (PRICE + STOCK) --- */
+.product-meta {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.5rem;
+  border-top: 1px dashed #e5e5e5;
+}
+
+.product-price {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--accent-color);
+  font-family: "Space Mono", monospace;
+}
+
+.product-stock {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.in-stock {
+  color: #3d9970;
+}
+
+.out-stock {
+  color: #d72638;
+}
+
+/* --- ERROR MESSAGE --- */
+.error-message {
+  padding: 2rem;
+  text-align: center;
+  color: #c00;
+  font-weight: 500;
+}
+
+.product-page {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 4rem 8vw;
+  background: var(--bg-color);
+}
+
+@media (max-width: 900px) {
+  .product-page {
+    grid-template-columns: 1fr;
+    padding: 2rem 6vw;
+  }
+}
+
+.product-page-stock {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.product-page-price {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  font-family: var(--font-mono);
+}
+
+/* --- IMAGE --- */
+.product-hero {
+  background: var(--card-bg);
+  border: 1px solid #eaeaea;
+  box-shadow: var(--shadow-sm);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.product-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-hero:hover .product-hero-image {
+  transform: scale(1.03);
+}
+
+.product-page-details {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.5rem;
+  border-top: 1px dashed #ddd;
+  padding-top: 1rem;
+}
+
+/* --- INFO --- */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.product-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.product-description {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.4;
+  max-width: 90%;
+  text-overflow: ellipsis;
+  margin: 0.3rem 0 0.8rem;
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 3; /* max 3 lines */
+  -webkit-box-orient: vertical;
+}
+
+/* --- PRICE & STOCK --- */
+.product-details {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.5rem;
+  border-top: 1px dashed #ddd;
+  padding-top: 1rem;
+}
+
+/* --- BUTTON --- */
+.add-to-cart-btn {
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 0.9rem 1.6rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 6px;
+  align-self: flex-start;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+  background: #e3a700;
+  transform: translateY(-2px);
+}
+
+.add-to-cart-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}

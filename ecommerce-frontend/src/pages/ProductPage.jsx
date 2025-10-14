@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 const ProductPage = () => {
   // 1. Récupérer l'ID depuis l'URL
@@ -8,6 +9,9 @@ const ProductPage = () => {
   // 2. Créer le state pour stocker le produit
   const [product, setProduct] = useState({});
   const [error, setError] = useState("");
+
+  // ← Récupérer addToCart depuis le Context
+  const { addToCart } = useCart();
 
   // 3. useEffect pour fetch les données
   useEffect(() => {
@@ -40,6 +44,9 @@ const ProductPage = () => {
   // 4. Afficher les données (JSX)
   return (
     <div className="product-page">
+      <Link to="/" className="back-button">
+        <span className="arrow">&larr;</span> Back
+      </Link>
       <div className="product-hero">
         <img
           src={`http://localhost:3000${product.image}`}
@@ -63,7 +70,11 @@ const ProductPage = () => {
           </span>
         </div>
 
-        <button className="add-to-cart-btn" disabled={product.stock <= 0}>
+        <button
+          className="add-to-cart-btn"
+          disabled={product.stock <= 0}
+          onClick={() => addToCart(product)}
+        >
           {product.stock > 0 ? "Add to Cart" : "Unavailable"}
         </button>
       </div>
